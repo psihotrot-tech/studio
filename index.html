@@ -293,7 +293,19 @@ const EVENTS={
   d:{n1:'Luka',n2:'Ana i Petar',mono:'L',gt:'Dragi naši',greet:'S velikom radošću Vas pozivamo da zajedno sa nama prisustvujete svetoj tajni krštenja našeg sina i podelite sa nama ovaj blagoslovljeni dan.',sig:'Ana i Petar',
    locs:'Sveto krštenje | Crkva Svetog Đorđa | 11:00 | Subotica | Crkva Svetog Đorđa Subotica\nSvečani ručak | Restoran Lipa | 13:00 | Palić | Palić restoran',
    prog:'11:00 | Sveto krštenje | Crkva Svetog Đorđa\n13:00 | Svečani ručak | Restoran Lipa\n15:00 | Torta |',venue:'mala pravoslavna crkva sa zvonikom'}},
- deca:{l1:'Ime slavljenika',l2:'Povod (npr. 5. rođendan)',lv:'Tema / mesto za ilustraciju',heroLbl:'Pozivamo te na rođendansku žurku',cd:'Do žurke',tap:'Dodirnite mašnu da otvorite',fx:'confetti',preset:11,og:'Pozivnica za rođendan',
+ deca:{art:'kids',
+  icon:v=>`Create a square 1:1 image of one cute round sticker-style emblem for a children's party invitation: a circular badge with a thick white border, showing ONE main symbol of this theme: ${v.s} (for example a rocket, a dinosaur, a treasure chest or a balloon, whichever fits the theme), in ${v.w} and ${v.g}, centered, occupying about 45% of the frame.
+STYLE: cheerful children's-book illustration, soft shading.
+${CUT_BG}
+DO NOT:
+${DONT_TXT}- Do NOT use famous or licensed cartoon characters.
+- Do NOT add other objects.`,
+  divider:v=>`Create a 16:9 image of one playful, symmetrical horizontal divider made of small elements from this theme: ${v.s} (for example little stars, dots, tiny planets or leaves, whichever fits), in ${v.w} and ${v.g}, centered, spanning about 80% of the width.
+STYLE: cheerful children's-book illustration.
+${CUT_BG}
+DO NOT:
+${DONT_TXT}- Do NOT add a frame or other objects.`,
+  l1:'Ime slavljenika',l2:'Povod (npr. 5. rođendan)',lv:'Tema / mesto za ilustraciju',heroLbl:'Pozivamo te na rođendansku žurku',cd:'Do žurke',tap:'Dodirnite mašnu da otvorite',fx:'confetti',preset:11,og:'Pozivnica za rođendan',
   colors:['#ff6b8b','#ffd166','#06d6a0','#4cc9f0','#b388eb'],
   name1:(a)=>a,name2:(a,b)=>b,title:(a,b)=>a+' – '+(b||'rođendan'),
   cover:v=>GIFT(v,'playful, cheerful'),
@@ -303,7 +315,7 @@ const EVENTS={
   d:{n1:'Mia',n2:'5. rođendan',mono:'M',gt:'Hej, drugari!',greet:'Mia puni 5 godina i sprema veliku žurku! Dođi da se zajedno igramo, slavimo i jedemo tortu.',sig:'Mia',
    locs:'Rođendanska žurka | Igraonica Balončić | 17:00 | Subotica | Igraonica Subotica',
    prog:'17:00 | Doček i igra |\n18:00 | Animatori i igre |\n18:30 | Torta i svećice |',venue:'šarena igraonica sa balonima'}},
- devojacko:{l1:'Ime buduće mlade',l2:'Naziv (npr. Devojačko veče)',lv:'Mesto / atmosfera za ilustraciju',heroLbl:'Pozivamo te na devojačko veče',cd:'Do žurke',tap:'Dodirnite mašnu da otvorite',fx:'confetti',preset:13,og:'Pozivnica za devojačko veče',
+ devojacko:{art:'party',l1:'Ime buduće mlade',l2:'Naziv (npr. Devojačko veče)',lv:'Mesto / atmosfera za ilustraciju',heroLbl:'Pozivamo te na devojačko veče',cd:'Do žurke',tap:'Dodirnite mašnu da otvorite',fx:'confetti',preset:13,og:'Pozivnica za devojačko veče',
   colors:['#ff5fa2','#ffc2d9','#d4af37','#ffffff','#f7a1c4'],
   name1:(a)=>a,name2:(a,b)=>b,title:(a,b)=>(b||'Devojačko veče')+' – '+a,
   cover:v=>GIFT(v,'glamorous, playful, chic'),
@@ -349,45 +361,56 @@ ${DONT_TXT}- Do NOT add a wall, bricks, frame or any background texture.
    prog:'20:00 | Doček gostiju |\n21:00 | Večera |\n22:30 | Torta i zdravica |\n23:00 | Muzika i ples |',venue:'elegantan restoran sa svećama'}},
 };
 const EV=()=>EVENTS[$('etype').value]||EVENTS.vencanje;
-const ASSETS=[
- {id:'koverta',name:'Uvod (koverta / poklon)',group:'style',aspect:'9:16',mode:'opaque',seal:true,p:v=>EV().cover(v)},
- {id:'venac',name:'Venac (ugao)',group:'style',aspect:'1:1',mode:'cut',
-  p:v=>`Create a square 1:1 watercolor floral corner decoration for wedding stationery.
-
-SUBJECT: A lush cluster of ${v.s}, painted in loose fine-art watercolor, growing out of the TOP-LEFT corner and trailing diagonally toward the center, filling the top-left 60% of the frame. Thin gold-foil (${v.g}) stems and tiny gold dots with subtle shimmer.
-${CUT_BG}
-DO NOT:
-${DONT_TXT}- Do NOT place anything in the bottom-right half; keep it empty white.
-- Do NOT cut elements with a straight edge; let stems fade out naturally.
-- Do NOT add frames, borders, envelopes or cards.
-- Do NOT make it vector, cartoonish or 3D.`},
- {id:'loza',name:'Loza (ivica)',group:'style',aspect:'9:16',mode:'cut',
-  p:v=>`Create a vertical 9:16 image of a single climbing flower vine for a page border.
-
-SUBJECT: One continuous vine of ${v.s} and leaves, painted in realistic watercolor, growing straight up through the CENTER of the image from the very bottom edge to the very top edge. The vine is narrow: it occupies only the central 35% of the width. Flowers spaced evenly along the whole height so the image can repeat vertically.
-${CUT_BG}
-DO NOT:
-${DONT_TXT}- Do NOT leave gaps at the top or bottom edge; the stem must touch both edges at the same horizontal position.
-- Do NOT spread wider than the central 35% of the image.
-- Do NOT add frames, pots, ground, or any other objects.`},
- {id:'papir',name:'Papir (pozadina)',group:'style',aspect:'1:1',mode:'tile',
-  p:v=>`Create a square 1:1 SEAMLESS TILEABLE texture of luxury cotton paper in color ${v.p}, seen straight from above with flat even lighting. Very subtle fine paper fibers and an extremely faint blind-embossed pattern of small ${v.s} motifs, ivory on ivory.
-
-DO NOT:
-${DONT_TXT}- Do NOT add shadows, vignetting, edges, folds, or objects.
-- Do NOT use strong contrast; it must be calm enough to put text on top.
-- Do NOT add any color other than the paper tone.`},
- {id:'srce',name:'Srce od voska',group:'style',aspect:'1:1',mode:'cut',
-  p:v=>`Create a square 1:1 image of a single small heart-shaped wax seal in ${v.w}, glossy and slightly uneven, with a tiny embossed flower in its center, seen from above, centered, occupying about 40% of the frame, soft realistic highlight.
+/* umetnički stil, ikonica i razdelnik po tipu događaja */
+const ARTS={
+ classic:{use:'elegant event stationery',style:'loose fine-art watercolor with soft edges and visible pigment blooms, delicate and elegant',paper:'luxury cotton paper with fine fibers'},
+ kids:{use:"a children's party invitation",style:"cheerful children's-book illustration with soft watercolor texture, rounded friendly shapes, bright but soft colors",paper:'soft matte drawing paper'},
+ party:{use:'a glamorous party invitation',style:'glossy, glamorous illustration with sparkle and shine, festive and chic',paper:'smooth satin-finish paper'}};
+const ART=()=>ARTS[EV().art||'classic'];
+const ICON=v=>EV().icon?EV().icon(v):`Create a square 1:1 image of one small emblem for an invitation: a single glossy wax seal in ${v.w}, slightly uneven, seen from above, centered, occupying about 40% of the frame. Its embossed center shows ONE simple symbol taken from this theme: ${v.s} (for a wedding theme with flowers: a heart with a tiny flower).
+STYLE: realistic wax with a soft highlight.
 ${CUT_BG}
 DO NOT:
 ${DONT_TXT}- Do NOT add paper, envelopes, ribbons or other objects.
-- Do NOT add a drop shadow.`},
- {id:'ornament',name:'Ornament (vrh)',group:'style',aspect:'16:9',mode:'cut',
-  p:v=>`Create a 16:9 image of one elegant horizontal baroque filigree ornament divider in metallic gold (${v.g}), perfectly symmetrical, thin delicate lines with small leaves and scrolls, centered, spanning about 80% of the width.
+- Do NOT add a drop shadow.`;
+const DIVIDER=v=>EV().divider?EV().divider(v):`Create a 16:9 image of one elegant, perfectly symmetrical horizontal ornament divider in metallic ${v.g}, thin delicate lines with small scrolls and a few tiny motifs from this theme: ${v.s}. Centered, spanning about 80% of the width.
 ${CUT_BG}
 DO NOT:
-${DONT_TXT}- Do NOT add frames around the whole image, flowers in color, or any other objects.`},
+${DONT_TXT}- Do NOT add a frame around the whole image or any other objects.`;
+
+const ASSETS=[
+ {id:'koverta',name:'Uvod (koverta / poklon)',group:'style',aspect:'9:16',mode:'opaque',seal:true,p:v=>EV().cover(v)},
+ {id:'venac',name:'Ukras u uglu',group:'style',aspect:'1:1',mode:'cut',
+  p:v=>`Create a square 1:1 decorative corner arrangement for ${ART().use}.
+
+SUBJECT: A lush, balanced cluster made ONLY of these theme elements: ${v.s}. It grows out of the TOP-LEFT corner and trails diagonally toward the center, filling the top-left 60% of the frame. Small accents in ${v.g}.
+STYLE: ${ART().style}.
+${CUT_BG}
+DO NOT:
+${DONT_TXT}- Do NOT add elements that are not part of the theme above (no random flowers unless the theme has flowers).
+- Do NOT place anything in the bottom-right half; keep it empty white.
+- Do NOT cut elements with a straight edge; let them fade out naturally.
+- Do NOT add frames, borders, envelopes or cards.`},
+ {id:'loza',name:'Ivica (traka)',group:'style',aspect:'9:16',mode:'cut',
+  p:v=>`Create a vertical 9:16 image of a narrow decorative border strip for the side of ${ART().use}.
+
+SUBJECT: One continuous vertical garland made ONLY of these theme elements: ${v.s}, arranged along a thin line that runs straight through the CENTER of the image from the very bottom edge to the very top edge. It occupies only the central 35% of the width. Elements are spaced evenly along the whole height so the image can repeat vertically. Small accents in ${v.g}.
+STYLE: ${ART().style}.
+${CUT_BG}
+DO NOT:
+${DONT_TXT}- Do NOT add elements that are not part of the theme above.
+- Do NOT leave gaps at the top or bottom edge; the garland must touch both edges at the same horizontal position.
+- Do NOT spread wider than the central 35% of the image.
+- Do NOT add frames, ground or backgrounds.`},
+ {id:'papir',name:'Pozadina',group:'style',aspect:'1:1',mode:'tile',
+  p:v=>`Create a square 1:1 SEAMLESS TILEABLE background texture in color ${v.p}, seen straight from above with flat even lighting: ${ART().paper}, with an extremely faint, tone-on-tone pattern of tiny motifs from this theme: ${v.s}.
+
+DO NOT:
+${DONT_TXT}- Do NOT add shadows, vignetting, edges, folds or objects.
+- Do NOT use strong contrast; it must be calm enough to put text on top.
+- Do NOT add any color other than very subtle variations of ${v.p}.`},
+ {id:'srce',name:'Ikonica (pečat / amblem)',group:'style',aspect:'1:1',mode:'cut',p:v=>ICON(v)},
+ {id:'ornament',name:'Ukrasni razdelnik (vrh)',group:'style',aspect:'16:9',mode:'cut',p:v=>DIVIDER(v)},
  {id:'hero',name:'Glavna ilustracija',group:'couple',aspect:'9:16',mode:'opaque',ref:true,p:v=>EV().hero(v)},
 ];
 const VIDS=[
@@ -410,6 +433,20 @@ const PRESETS=[
  ['Crno-zlatni (jubilej)','elegant gold leaves, art deco gold lines and white roses on a refined dark palette','#1f1d1b','#c9a227','#f7f3ea'],
  ['Roze glam (devojačko)','pink peonies, blush roses, gold glitter, champagne bubbles and tiny disco-ball sparkles','#c2185b','#d4af37','#fff1f4'],
  ['Neon klub (18+)','neon green and hot pink neon lights, laser beams, haze and smoke, glossy black surfaces, edgy club vibe','#39ff14','#ff2e88','#07070b'],
+ ['★ Secesija Subotica','Hungarian Art Nouveau secession ornaments, Zsolnay ceramic tiles in turquoise and gold, hearts and tulips','#1f6f78','#c9a227','#f6efe2'],
+ ['★ Zvezdano nebo','celestial night sky, golden stars, crescent moons and delicate constellations','#1b2a4a','#d4af37','#f3efe6'],
+ ['★ Santorini','Santorini Greek island style, white and blue, bougainvillea, olive branches and lemons','#1f5fa8','#d9b36c','#f8f6f1'],
+ ['★ Knjiga bajki','fairy tale storybook, antique gold filigree, wildflowers and tiny butterflies','#4b3621','#c5a059','#f4ecdc'],
+ ['★ Zimska bajka','winter wonderland, frosted white roses, silver pine branches and snowflakes','#36577a','#b8c4d0','#f5f8fb'],
+ ['★ Tropski raj','tropical monstera and palm leaves, white orchids and golden accents','#1f5a3d','#d4a017','#f7f3e8'],
+ ['★ Kino zavesa','vintage cinema, red velvet curtains, gold tassels and old film reels','#7a1424','#c9a227','#f3ead8'],
+ ['★ Anđeoska krila','soft angel wings, white feathers, pastel clouds and tiny golden stars','#8fb3d9','#d4b483','#fbf8f5'],
+ ['★ Svemir i raketa','outer space adventure, cute rockets, planets, stars and little astronaut helmets','#2b2d6e','#ffb703','#f4f1ff'],
+ ['★ Dino džungla','friendly jungle with cute baby dinosaurs, big leaves, volcanoes and footprints','#3a7d44','#f4a259','#fff8ec'],
+ ['★ Podvodno blago','underwater world, colorful coral, seashells, bubbles and friendly fish','#0b6e8a','#f2c14e','#f1fbfd'],
+ ['★ Gatsby art deco','1920s Gatsby art deco, black and gold geometric patterns, feathers and champagne','#111111','#d4af37','#f7f3ea'],
+ ['★ Y2K hrom (18+)','Y2K iridescent chrome, holographic bubbles, butterflies and stars, pink and cyan glow','#ff4fd8','#7df9ff','#0d0b14'],
+ ['★ Disko kugla','glamorous pink disco, mirror disco balls, pink feathers, champagne and glitter','#e91e63','#d4af37','#fff1f4'],
 ];
 $('preset').innerHTML+=PRESETS.map((p,i)=>`<option value="${i}">${esc(p[0])}</option>`).join('');
 $('preset').addEventListener('change',()=>{const p=PRESETS[$('preset').value];if(!p)return;
