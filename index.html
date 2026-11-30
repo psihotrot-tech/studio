@@ -127,7 +127,8 @@ Svečani ručak | Restoran Ruža | 16:00 | Beograd | Restoran Beograd</textarea>
 17:00 | Venčanje uz matičara | Restoran Ruža</textarea></label>
     <div class="g2">
       <label><span id="l_venue">Mesto / motiv za glavnu ilustraciju</span><input id="venue" value="Hram Svetog Save u Beogradu"></label>
-      <label>Potpis na dnu (brend)<input id="brand" value="Adversa"></label>
+      <label>Potpis na dnu (brend)<input id="brand" value="Cool Pozivnice"></label>
+      <label>Instagram profil (link na dnu pozivnice)<input id="ig" value="cool_pozivnice" placeholder="bez @"></label>
     </div>
   </div>
 </section>
@@ -203,7 +204,7 @@ Svečani ručak | Restoran Ruža | 16:00 | Beograd | Restoran Beograd</textarea>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const st=(m,err)=>{$('st').textContent=m;$('st').className='status'+(err?' err':'')};
-const FIELDS=['prov','etype','tier','sig','tape','n1','n2','mono','dt','rok','gt','greet','locs','prog','venue','brand','style','cWine','cGold','cPaper','rsvpUrl'];
+const FIELDS=['ig','prov','etype','tier','sig','tape','n1','n2','mono','dt','rok','gt','greet','locs','prog','venue','brand','style','cWine','cGold','cPaper','rsvpUrl'];
 
 /* ---------- stanje i čuvanje (IndexedDB) ---------- */
 const S={img:{},ref:{},vid:{},prompt:{},seal:{x:50,y:50},music:null,musicName:''};
@@ -642,7 +643,7 @@ async function build(preview){
     CORNERS:I.venac?`<img class="corner tl" src="${I.venac}" alt=""><img class="corner br" src="${I.venac}" alt="">`:'',
     GREETTITLE:esc(EV().tpl?'Poziv':$('gt').value),STATEMENT:esc($('gt').value),TAPE:esc((()=>{let t=($('tape').value.trim()||EV().tape||'').trim();if(t&&!/[·•|]\s*$/.test(t))t+=' ·';return (t+' ').repeat(4)})()),ENDLBL:esc(EV().endLbl||''),GREET:esc($('greet').value),SRCE:I.srce?`<img class="icon rv" src="${I.srce}" alt="">`:'',
     LOCS:locHTML,PROG:progHTML,ROK:esc($('rok').value),ENDDECO:(I.ornament?`<img class="endorn rv" src="${I.ornament}" alt="">`:'')+(I.venac?`<img class="corner bl" src="${I.venac}" alt=""><img class="corner br" src="${I.venac}" alt="">`:''),
-    BRAND:esc($('brand').value),EMAILFIELD:($('remind').checked&&$('rsvpUrl').value.trim())?'<label><span class="lbl">E-mail (za podsetnik 7 dana pre)</span><input id="email" type="email" autocomplete="email"></label>':'',MAPLINK:L[0]?mapURL(L[0][4]||L[0][1]||''):'#',
+    BRAND:(()=>{const ig=$('ig').value.trim().replace(/^@/,'').replace(/[^\w.]/g,'');return ig?`Pozivnicu napravio <a href="https://www.instagram.com/${ig}/" target="_blank" rel="noopener">@${ig}</a> ✨`:esc($('brand').value)})(),EMAILFIELD:($('remind').checked&&$('rsvpUrl').value.trim())?'<label><span class="lbl">E-mail (za podsetnik 7 dana pre)</span><input id="email" type="email" autocomplete="email"></label>':'',MAPLINK:L[0]?mapURL(L[0][4]||L[0][1]||''):'#',
     CFG:JSON.stringify(cfg).replace(/</g,'\\u003c')};
   const html=TPL.replace(/\{\{(\w+)\}\}/g,(m,k)=>Vv[k]!=null?Vv[k]:'');
   return{html,files};
