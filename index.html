@@ -684,11 +684,14 @@ $('galExport').addEventListener('click',async()=>{try{
   const ids=STYLE_IDS.filter(k=>S.img[k]&&typeAssets().some(a=>a.id===k));
   if(!S.img.koverta)throw new Error('Za galeriju treba bar slika uvoda (koverta / poklon / ulaznica).');
   const name=(prompt('Naziv stila za galeriju (npr. Secesija Subotica):','')||'').trim();if(!name)return;
-  const primer=(prompt('Link do primera pozivnice u ovom stilu (opciono, može prazno):','')||'').trim();
+  let primer='';
   const sl=name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'dj').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'stil';
   const z=new JSZip(),dir=z.folder(sl),files={};
   for(const k of ids){const bl=await (await fetch(S.img[k])).blob(),ext=(bl.type.split('/')[1]||'webp').replace('jpeg','jpg'),fn=(k==='koverta'?'uvod':k)+'.'+ext;dir.file(fn,bl);files[k]=fn}
   if(S.vid.uvod){dir.file('uvod.mp4',S.vid.uvod);files.uvod='uvod.mp4'}
+  st('Pakujem i primer cele pozivnice…');
+  try{const {html,files:pf}=await build(false),pd=dir.folder('primer');pd.file('index.html',html);for(const [n,bl] of Object.entries(pf))pd.file(n,bl);primer='primer/'}
+  catch(err){st('Primer nije spakovan: '+err.message,true)}
   dir.file('stil.json',JSON.stringify({v:2,name,slug:sl,etype:$('etype').value,style:$('style').value,cWine:$('cWine').value,cGold:$('cGold').value,cPaper:$('cPaper').value,seal:S.seal,primer,created:new Date().toISOString(),files},null,1));
   const out=await z.generateAsync({type:'blob'});dl(out,sl+'.zip');
   st(`Paket „${sl}.zip“ spreman. U repou galerije otvori folder stilovi i u njega postavi folder ${sl} iz ZIP-a.`)}catch(e){st(e.message,true)}});
