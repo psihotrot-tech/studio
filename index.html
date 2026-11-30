@@ -89,6 +89,7 @@ details summary{cursor:pointer;color:var(--wine);font-weight:500;font-size:14px;
         <option value="deca">Dečji rođendan</option>
         <option value="odrasli">Rođendan / jubilej (odrasli)</option>
         <option value="devojacko">Devojačko veče</option>
+        <option value="osamnaesti">18. rođendan (neon, moderno)</option>
       </select></label>
       <label>Paket<select id="tier">
         <option value="premium">Premium (sa videom)</option>
@@ -293,6 +294,30 @@ const EVENTS={
   d:{n1:'Ivana',n2:'Devojačko veče',mono:'I',gt:'Devojke!',greet:'Pre nego što kaže „da“, Ivana kaže „ajmo“! Pozivamo te na nezaboravno devojačko veče puno smeha, plesa i šampanjca. Dres kod: nešto roze.',sig:'Kuma Jelena i devojke',
    locs:'Devojačko veče | Bar Rozé | 21:00 | Subotica | Bar Subotica',
    prog:'21:00 | Okupljanje i šampanjac |\n22:00 | Igre i iznenađenja za mladu |\n23:30 | Žurka do jutra |',venue:'glamurozan bar sa ružičastim svetlima'}},
+ osamnaesti:{tpl:'sablon-neon.html',assets:['koverta','hero'],l1:'Ime slavljenika',l2:'Broj (npr. 18)',lv:'Mesto / atmosfera za ilustraciju',heroLbl:'Zvanično punoletan',cd:'Do žurke',tap:'Uđi ▸',fx:'confetti',preset:14,og:'Pozivnica za 18. rođendan',
+  colors:['#39ff14','#ff2e88','#00e5ff','#ffffff','#fff200'],
+  tape:'ULAZ SAMO ZA PUNOLETNE · 18+ · VIP LISTA · BEZ RODITELJSKOG NADZORA · ',endLbl:'// kraj poruke',
+  name1:(a)=>a,name2:(a,b)=>b,title:(a,b)=>a+' – '+(b?b+'. rođendan':'rođendan'),
+  cover:v=>`Create a vertical 9:16 image for a phone screen.
+
+SUBJECT: A glossy black VIP club entry ticket lying in the center of a dark reflective surface, seen from above. The ticket has glowing neon edges in ${v.w} and ${v.g}, a perforated tear line across its middle, and a subtle holographic shimmer. Haze and soft neon reflections around it. Mood: ${v.s}.
+
+DO NOT:
+${DONT_TXT}- Do NOT add barcodes with numbers, logos or brand names.
+- Do NOT show people or hands.
+- Do NOT make it cartoonish; photorealistic and moody.`,
+  introV:`Animate this exact image. The camera stays static. Over about 5 seconds: the neon edges of the ticket pulse to a beat, then the ticket rips in half along the tear line, the two halves fly apart, and intense neon light and laser beams burst through the gap with smoke, ending in a bright neon flash that fills the frame. Energetic, cinematic. No text, no people, no hands.`,
+  hero:v=>HERO(v,`A dark, edgy nightclub at ${v.venue}: an empty DJ booth with glowing decks, neon light tubes, laser beams cutting through haze, a disco ball, wet reflective floor. Mood: ${v.s}. Cinematic, high contrast, deep blacks, saturated neon. NOT watercolor: make it a moody cinematic digital illustration.`,'- Do NOT show people or faces.\n- Do NOT show alcohol brands or logos.'),
+  heroV:CINE('laser beams sweep slowly through the haze, the neon tubes pulse to a beat, smoke drifts, the disco ball turns and throws light specks, lights on the DJ decks blink'),
+  lokP:(r,v)=>`Create a square 1:1 image of a glowing neon line-art sign that depicts ${r[1]||r[0]}${r[3]?' in '+r[3]:''} (a simple outline drawing of the building or place) in neon tube style, colors ${v.w} and ${v.g}, centered, occupying about 70% of the frame.
+BACKGROUND: Pure solid black (#000000), completely flat.
+
+DO NOT:
+${DONT_TXT}- Do NOT add a wall, bricks, frame or any background texture.
+- Do NOT add people.`,
+  d:{n1:'Marko',n2:'18',mono:'M',gt:'Zvanično punoletan. Nezvanično nikad.',greet:'Osamnaest je samo broj, ali ova noć neće biti obična. Muzika do kraja, cela ekipa na okupu i nema pravila do zore. Ti si na listi.',sig:'Marko',
+   locs:'Žurka | Klub Underground | 22:00 | Subotica | Klub Subotica',
+   prog:'22:00 | Ulaz na listu | Pokaži ovu pozivnicu na vratima\n23:00 | DJ set |\n00:00 | Torta i zdravica za 18 |\n01:00 | Žurka do jutra |',venue:'mračan klub sa neon svetlima i laserima'}},
  odrasli:{l1:'Ime slavljenika',l2:'Povod (npr. 50. rođendan)',lv:'Mesto za ilustraciju',heroLbl:'Pozivamo vas na proslavu',cd:'Do proslave',tap:'Dodirnite mašnu da otvorite',fx:'confetti',preset:12,og:'Pozivnica za proslavu',
   colors:['#c9a227','#e9d8a6','#ffffff','#b8893b','#f3e5b5'],
   name1:(a)=>a,name2:(a,b)=>b,title:(a,b)=>a+' – '+(b||'proslava'),
@@ -365,6 +390,7 @@ const PRESETS=[
  ['Dečji šareni','colorful balloons, little stars, rainbow confetti dots and fluffy clouds in cheerful pastel colors','#d6457a','#f2b134','#fff8f0'],
  ['Crno-zlatni (jubilej)','elegant gold leaves, art deco gold lines and white roses on a refined dark palette','#1f1d1b','#c9a227','#f7f3ea'],
  ['Roze glam (devojačko)','pink peonies, blush roses, gold glitter, champagne bubbles and tiny disco-ball sparkles','#c2185b','#d4af37','#fff1f4'],
+ ['Neon klub (18+)','neon green and hot pink neon lights, laser beams, haze and smoke, glossy black surfaces, edgy club vibe','#39ff14','#ff2e88','#07070b'],
 ];
 $('preset').innerHTML+=PRESETS.map((p,i)=>`<option value="${i}">${esc(p[0])}</option>`).join('');
 $('preset').addEventListener('change',()=>{const p=PRESETS[$('preset').value];if(!p)return;
@@ -373,14 +399,15 @@ $('preset').addEventListener('change',()=>{const p=PRESETS[$('preset').value];if
   allAssets().forEach(a=>fillPrompt(a,false));VIDS.forEach(v=>fillPrompt(v,true));
   st(`Stil „${p[0]}“ postavljen. Postojeće slike ostaju dok ih ne obrišeš (✕) ili ponovo generišeš.`)});
 function locs(){return $('locs').value.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(r=>r[0]||r[1])}
-function locAssets(){return locs().map((r,i)=>({id:'lok'+i,name:'Lokacija: '+(r[1]||r[0]),group:'couple',aspect:'1:1',mode:'cut',ref:true,
+function locAssets(){const E=EV();return locs().map((r,i)=>E.lokP?({id:'lok'+i,name:'Lokacija: '+(r[1]||r[0]),group:'couple',aspect:'1:1',mode:'opaque',ref:true,p:v=>E.lokP(r,v)}):({id:'lok'+i,name:'Lokacija: '+(r[1]||r[0]),group:'couple',aspect:'1:1',mode:'cut',ref:true,
   p:v=>`Create a square 1:1 small watercolor vignette illustration of ${r[1]||r[0]}${r[3]?', '+r[3]:''}${r[0]?' (place for: '+r[0]+')':''}. Soft romantic style, warm light, a few ${v.s} at its base, edges fading softly into white, centered, occupying about 70% of the frame.
 If a reference photo is attached, depict that exact building or place faithfully in this watercolor style.
 ${CUT_BG}
 DO NOT:
 ${DONT_TXT}- Do NOT add people, cars or signs.
 - Do NOT add a frame or a hard rectangular edge.`}))}
-const allAssets=()=>ASSETS.concat(locAssets());
+const typeAssets=()=>{const E=EV();return E.assets?ASSETS.filter(a=>E.assets.includes(a.id)):ASSETS};
+const allAssets=()=>typeAssets().concat(locAssets());
 
 
 /* ---------- tip događaja i paket ---------- */
@@ -410,8 +437,8 @@ function slotHTML(a,isVid){const k=(isVid?'v_':'')+a.id;
   <details><summary>Prompt</summary><textarea class="p" data-p="${k}"></textarea></details></div>`}
 function renderGrids(){
   const sg=[],cg=[];
-  ASSETS.filter(a=>a.group==='style').forEach(a=>sg.push(slotHTML(a)));if(premium())sg.push(slotHTML(VIDS[0],true));
-  ASSETS.filter(a=>a.group==='couple').forEach(a=>cg.push(slotHTML(a)));if(premium())cg.push(slotHTML(VIDS[1],true));
+  typeAssets().filter(a=>a.group==='style').forEach(a=>sg.push(slotHTML(a)));if(premium())sg.push(slotHTML(VIDS[0],true));
+  typeAssets().filter(a=>a.group==='couple').forEach(a=>cg.push(slotHTML(a)));if(premium())cg.push(slotHTML(VIDS[1],true));
   locAssets().forEach(a=>cg.push(slotHTML(a)));
   $('styleGrid').innerHTML=sg.join('');$('coupleGrid').innerHTML=cg.join('');
   allAssets().forEach(a=>{showImg(a.id);fillPrompt(a,false)});VIDS.forEach(v=>{showVid(v.id);fillPrompt(v,true)});
@@ -584,14 +611,14 @@ $('melPlay').addEventListener('click',()=>{if(pa){pa.pause();pa=null;$('melPlay'
 const DAYS=['Nedelja','Ponedeljak','Utorak','Sreda','Četvrtak','Petak','Subota'];
 const MON=['januar','februar','mart','april','maj','jun','jul','avgust','septembar','oktobar','novembar','decembar'];
 const mapURL=q=>'https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(q);
-let TPL=null;
+const TPLS={};
 async function build(preview){
-  if(!TPL){const r=await fetch('sablon.html');if(!r.ok)throw new Error('Nedostaje sablon.html pored ove stranice.');TPL=await r.text()}
+  const tn=EV().tpl||'sablon.html';if(!TPLS[tn]){const r=await fetch(tn);if(!r.ok)throw new Error('Nedostaje '+tn+' pored ove stranice.');TPLS[tn]=await r.text()}const TPL=TPLS[tn];
   const n1=$('n1').value.trim()||'Mlada',n2=$('n2').value.trim()||'Mladoženja',dt=new Date($('dt').value);
   if(isNaN(dt))throw new Error('Unesi datum i vreme venčanja.');
   const I=S.img,files={},src=(name,blob)=>{if(preview)return URL.createObjectURL(blob);files[name]=blob;return name};
   let ear='9/16',bg=$('cPaper').value,sx=50,sy=50;
-  if(I.koverta){const inf=await imgInfo(I.koverta);ear=inf.w+'/'+inf.h;bg=inf.bg;sx=S.seal.x;sy=S.seal.y}
+  if(I.koverta){const inf=await imgInfo(I.koverta);ear=inf.w+'/'+inf.h;if(!EV().tpl)bg=inf.bg;sx=S.seal.x;sy=S.seal.y}
   const L=locs();
   const locHTML=L.map((r,i)=>`<section class="band loc"><p class="lbl rv">${esc(r[0])}</p><h3 class="script rv">${esc(r[1])}</h3>${I['lok'+i]?`<img class="ill rv" src="${I['lok'+i]}" alt="">`:''}${r[2]?`<div class="t rv">${esc(r[2])}</div>`:''}${r[3]?`<div class="c rv">${esc(r[3])}</div>`:''}<a class="btn rv" href="${mapURL(r[4]||((r[1]||'')+' '+(r[3]||'')))}">⌖ Otvori mapu</a></section>`).join('');
   const progHTML=$('prog').value.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(r=>r[0]).map(r=>`<li><time>${esc(r[0])}</time><span class="lbl">${esc(r[1]||'')}</span>${r[2]?`<em>${esc(r[2])}</em>`:''}</li>`).join('');
@@ -612,7 +639,7 @@ async function build(preview){
     NAME1:esc(E.name1(n1,$('n2').value.trim())),NAME2:esc(E.name2(n1,$('n2').value.trim())),SIG:esc($('sig').value),NAMESCLS:$('etype').value==='vencanje'?'':' sub',HEROLBL:esc(E.heroLbl),CDLBL:esc(E.cd),TAPTXT:esc(E.tap),DOTDATE:`${pad(dt.getDate())} · ${pad(dt.getMonth()+1)} · ${dt.getFullYear()}`,
     FULLDATE:`${DAYS[dt.getDay()]}, ${dt.getDate()}. ${MON[dt.getMonth()]} ${dt.getFullYear()}.`,
     CORNERS:I.venac?`<img class="corner tl" src="${I.venac}" alt=""><img class="corner br" src="${I.venac}" alt="">`:'',
-    GREETTITLE:esc($('gt').value),GREET:esc($('greet').value),SRCE:I.srce?`<img class="icon rv" src="${I.srce}" alt="">`:'',
+    GREETTITLE:esc(EV().tpl?'Poziv':$('gt').value),STATEMENT:esc($('gt').value),TAPE:esc((EV().tape||'').repeat(3)),ENDLBL:esc(EV().endLbl||''),GREET:esc($('greet').value),SRCE:I.srce?`<img class="icon rv" src="${I.srce}" alt="">`:'',
     LOCS:locHTML,PROG:progHTML,ROK:esc($('rok').value),ENDDECO:(I.ornament?`<img class="endorn rv" src="${I.ornament}" alt="">`:'')+(I.venac?`<img class="corner bl" src="${I.venac}" alt=""><img class="corner br" src="${I.venac}" alt="">`:''),
     BRAND:esc($('brand').value),EMAILFIELD:($('remind').checked&&$('rsvpUrl').value.trim())?'<label><span class="lbl">E-mail (za podsetnik 7 dana pre)</span><input id="email" type="email" autocomplete="email"></label>':'',MAPLINK:L[0]?mapURL(L[0][4]||L[0][1]||''):'#',
     CFG:JSON.stringify(cfg).replace(/</g,'\\u003c')};

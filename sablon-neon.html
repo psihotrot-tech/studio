@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{OGDESC}}">
+<meta name="theme-color" content="#07070b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Monoton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:{{BG}};--ink:#f4f4f7;--soft:#a3a3b5;--a:{{WINE}};--b:{{GOLD}};--line:rgb(255 255 255/.12)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#07070b;color:var(--ink);font:400 16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+body.locked{overflow:hidden;height:100svh}
+h1,h2,h3,p{margin:0}
+.mono{font-family:"Space Mono",monospace;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:var(--soft)}
+.disp{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.92;letter-spacing:.01em}
+.neon-a{color:var(--a);text-shadow:0 0 6px var(--a),0 0 18px var(--a),0 0 42px var(--a)}
+.neon-b{color:var(--b);text-shadow:0 0 6px var(--b),0 0 18px var(--b),0 0 42px var(--b)}
+.card{position:relative;max-width:560px;margin:0 auto;background:var(--bg);overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.scan{position:fixed;inset:0;pointer-events:none;z-index:40;background:repeating-linear-gradient(0deg,rgb(255 255 255/.035) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden}
+.hero .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(7 7 11/.55) 0%,transparent 30%,transparent 45%,rgb(7 7 11/.92) 78%,var(--bg) 100%);pointer-events:none}
+.hero.noimg{background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--b) 35%,transparent),transparent 45%),radial-gradient(circle at 80% 60%,color-mix(in srgb,var(--a) 30%,transparent),transparent 50%),var(--bg)}
+.laser{position:absolute;left:-20%;width:140%;height:2px;top:30%;background:linear-gradient(90deg,transparent,var(--a),transparent);box-shadow:0 0 12px var(--a);opacity:.7;z-index:1;animation:laser 4s ease-in-out infinite;transform-origin:50% 50%}
+.laser.l2{background:linear-gradient(90deg,transparent,var(--b),transparent);box-shadow:0 0 12px var(--b);top:42%;animation-delay:-2s;animation-duration:5s}
+@keyframes laser{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(12deg)}}
+.htxt{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 24px 92px}
+.htxt .mono{color:var(--a);text-shadow:0 0 8px var(--a)}
+.name{font-size:clamp(64px,22vw,128px);margin-top:8px;position:relative;display:inline-block}
+.glitch{position:relative}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;inset:0;pointer-events:none}
+.glitch::before{color:var(--a);transform:translate(3px,0);mix-blend-mode:screen;clip-path:inset(0 0 60% 0);animation:g1 2.6s infinite steps(1)}
+.glitch::after{color:var(--b);transform:translate(-3px,0);mix-blend-mode:screen;clip-path:inset(55% 0 0 0);animation:g2 3.1s infinite steps(1)}
+@keyframes g1{0%,86%,100%{transform:translate(0)}88%{transform:translate(6px,-2px)}92%{transform:translate(-4px,1px)}}
+@keyframes g2{0%,80%,100%{transform:translate(0)}82%{transform:translate(-6px,2px)}86%{transform:translate(5px,-1px)}}
+.age{font-family:Monoton,cursive;font-size:clamp(58px,19vw,110px);line-height:1;display:block;margin-top:4px}
+.hdate{margin-top:14px;font-family:"Space Mono",monospace;font-size:15px;letter-spacing:.12em}
+.down{position:absolute;z-index:2;left:24px;bottom:30px;display:flex;align-items:center;gap:10px}
+.down i{width:22px;height:22px;border-right:2px solid var(--a);border-bottom:2px solid var(--a);transform:rotate(45deg);animation:bob 1.4s infinite;box-shadow:4px 4px 10px -4px var(--a)}
+@keyframes bob{50%{transform:rotate(45deg) translate(4px,4px)}}
+/* trake */
+.tape{position:relative;z-index:3;background:var(--b);color:#07070b;overflow:hidden;white-space:nowrap;padding:9px 0;font:700 13px "Space Mono",monospace;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-3deg) scale(1.08);box-shadow:0 0 24px color-mix(in srgb,var(--b) 60%,transparent)}
+.tape span{display:inline-block;animation:mq 18s linear infinite;padding-left:100%}
+.tape.alt{background:var(--a);transform:rotate(2.5deg) scale(1.08);margin-top:-18px}
+.tape.alt span{animation-direction:reverse}
+@keyframes mq{to{transform:translateX(-100%)}}
+/* sekcije */
+.band{position:relative;z-index:2;padding:clamp(56px,11vw,90px) 24px}
+.band h2{font-size:clamp(44px,13vw,72px);margin:10px 0 18px}
+.big{font:500 21px/1.45 "Space Grotesk",sans-serif;color:var(--ink)}
+.sig{margin-top:18px;font-family:"Space Mono",monospace;color:var(--b);text-shadow:0 0 8px var(--b)}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.cd div{border:1px solid color-mix(in srgb,var(--a) 55%,transparent);border-radius:10px;padding:14px 4px 10px;text-align:center;background:rgb(255 255 255/.03);box-shadow:inset 0 0 18px color-mix(in srgb,var(--a) 18%,transparent)}
+.cd b{display:block;font:700 34px/1 "Space Mono",monospace;color:var(--a);text-shadow:0 0 10px var(--a);font-variant-numeric:tabular-nums}
+.cd span{font:400 10px "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.full{font-family:"Space Mono",monospace;font-size:14px;color:var(--soft);margin-top:14px}
+.cal{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.calnote{font-size:13px;color:var(--soft);margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--a);color:var(--a);background:transparent;font:700 12px "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 0 14px -4px var(--a),inset 0 0 14px -6px var(--a)}
+.btn.solid{background:var(--a);color:#07070b;box-shadow:0 0 22px -2px var(--a)}
+.loc{border-top:1px solid var(--line)}
+.loc .lbl{font-family:"Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--b);text-shadow:0 0 8px var(--b)}
+.loc h3{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(40px,12vw,64px);line-height:.95;margin:8px 0 14px}
+.loc .ill{display:block;width:100%;max-height:320px;object-fit:contain;mix-blend-mode:screen;margin:6px 0 10px}
+.loc .t{font:700 34px "Space Mono",monospace;color:var(--a);text-shadow:0 0 10px var(--a)}
+.loc .c{color:var(--soft);margin:2px 0 18px}
+.prog{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid color-mix(in srgb,var(--a) 50%,transparent);display:grid;gap:22px}
+.prog li{position:relative}
+.prog li::before{content:"";position:absolute;left:-30px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a)}
+.prog time{display:block;font:700 22px "Space Mono",monospace;color:var(--b);text-shadow:0 0 8px var(--b)}
+.prog .lbl{display:block;font:700 20px "Space Grotesk",sans-serif;color:var(--ink);text-transform:none;letter-spacing:0}
+.prog em{font-style:normal;color:var(--soft)}
+form{display:grid;gap:14px;margin-top:6px}
+label{display:grid;gap:6px}
+.lbl{font:400 11px "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+input,select,textarea{font:500 16px "Space Grotesk",sans-serif;color:var(--ink);background:rgb(255 255 255/.05);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 25%,transparent)}
+select option{background:#111}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice button{min-height:48px;border-radius:10px;border:1px solid var(--line);background:rgb(255 255 255/.05);font:700 13px "Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.choice button.on{background:var(--a);color:#07070b;border-color:var(--a);box-shadow:0 0 18px -4px var(--a)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.thanks{display:none}
+.thanks p{font:500 22px/1.4 "Space Grotesk",sans-serif}
+.end{text-align:center;padding-bottom:60px}
+.end .disp{font-size:clamp(54px,17vw,96px)}
+.brand{margin-top:18px}
+.fab{position:fixed;bottom:16px;width:46px;height:46px;border-radius:50%;border:1px solid var(--a);background:rgb(7 7 11/.8);color:var(--a);display:none;place-items:center;z-index:20;cursor:pointer;text-decoration:none;font-size:18px;box-shadow:0 0 16px -4px var(--a)}
+.fab.on{display:grid}#mus{right:16px}#mapb{left:16px}
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
+/* uvod */
+#intro{position:fixed;inset:0;z-index:30;background:#07070b;overflow:hidden;cursor:pointer;display:grid;place-items:center}
+#intro .glow{position:absolute;inset:-20%;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--b) 28%,transparent),transparent 45%)}
+.sign{position:relative;text-align:center;z-index:2}
+.sign .age{font-size:clamp(130px,46vw,230px);animation:flick 4s infinite}
+@keyframes flick{0%,19%,21%,23%,55%,57%,100%{opacity:1}20%,22%,56%{opacity:.35}}
+.sign .who{font:700 14px "Space Mono",monospace;letter-spacing:.3em;text-transform:uppercase;margin-top:6px}
+.enter{margin-top:30px}
+#intro .tape{position:absolute;left:-10%;right:-10%;z-index:3}
+#intro .t1{top:16%}#intro .t2{bottom:16%;background:var(--a)}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:4}
+#flash{position:fixed;inset:0;background:var(--a);opacity:0;pointer-events:none;z-index:31;mix-blend-mode:screen}
+@media (prefers-reduced-motion:reduce){.tape span,.laser,.glitch::before,.glitch::after,.sign .age,.down i{animation:none}}
+</style>
+</head>
+<body class="locked">
+<div class="scan"></div>
+
+<div id="intro">
+  <div class="glow"></div>
+  <div class="tape t1"><span>{{TAPE}}</span></div>
+  <div class="sign">
+    <span class="age neon-b">{{NAME2}}</span>
+    <p class="who neon-a">{{NAME1}}</p>
+    <button class="btn enter" type="button" id="tap">{{TAPTXT}}</button>
+  </div>
+  <div class="tape t2"><span>{{TAPE}}</span></div>
+  {{INTROVID}}
+</div>
+<div id="flash"></div>
+<canvas id="petals"></canvas>
+
+<main class="card">
+  <section class="hero{{HERONOIMG}}">
+    {{HEROMEDIA}}
+    <div class="laser"></div><div class="laser l2"></div>
+    <div class="htxt">
+      <p class="mono hi">{{HEROLBL}}</p>
+      <h1 class="disp name glitch hi" data-t="{{NAME1}}">{{NAME1}}</h1>
+      <span class="age neon-b hi">{{NAME2}}</span>
+      <p class="hdate hi">{{DOTDATE}}</p>
+    </div>
+    <div class="down hi"><i></i><span class="mono">Skroluj</span></div>
+  </section>
+
+  <div class="tape"><span>{{TAPE}}</span></div>
+  <div class="tape alt"><span>{{TAPE}}</span></div>
+
+  <section class="band">
+    <p class="mono rv">// {{GREETTITLE}}</p>
+    <h2 class="disp rv">{{STATEMENT}}</h2>
+    <p class="big rv">{{GREET}}</p>
+    <p class="sig rv">— {{SIG}}</p>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <p class="mono rv">{{CDLBL}}</p>
+    <div class="cd rv">
+      <div><b id="d">0</b><span>dana</span></div><div><b id="h">0</b><span>sati</span></div>
+      <div><b id="m">0</b><span>min</span></div><div><b id="s">0</b><span>sek</span></div>
+    </div>
+    <p class="full rv">{{FULLDATE}}</p>
+    <div class="cal rv"><button class="btn" type="button" data-ics>+ U kalendar</button><a class="btn" id="gcal" href="#">Google kalendar</a></div>
+    <p class="calnote rv">Telefon te podseća 7 dana i dan pre.</p>
+  </section>
+
+  {{LOCS}}
+
+  <section class="band loc">
+    <p class="lbl rv">Satnica</p>
+    <h3 class="rv">Plan noći</h3>
+    <ol class="prog">{{PROG}}</ol>
+  </section>
+
+  <section class="band loc">
+    <p class="lbl rv">Lista gostiju</p>
+    <h3 class="rv">Upiši se</h3>
+    <p class="full rv" style="margin:-4px 0 18px">Potvrdi dolazak do {{ROK}}</p>
+    <form id="rsvp" class="rv" novalidate>
+      <label><span class="lbl">Ime i prezime</span><input id="ime" autocomplete="name"></label>
+      <label><span class="lbl">Telefon</span><input id="tel" type="tel" autocomplete="tel"></label>
+      {{EMAILFIELD}}
+      <input id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div><span class="lbl">Dolaziš?</span>
+        <div class="choice" style="margin-top:6px"><button type="button" class="on" data-v="da">Tu sam</button><button type="button" data-v="ne">Ne mogu</button></div></div>
+      <label id="brw"><span class="lbl">Broj osoba</span><select id="br"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label><span class="lbl">Nešto o hrani? (nije obavezno)</span><input id="ish" placeholder="npr. vegetarijanac"></label>
+      <label><span class="lbl">Poruka slavljeniku</span><textarea id="por" rows="3"></textarea></label>
+      <button class="btn solid" type="submit" style="margin-top:6px">Upiši me na listu</button>
+    </form>
+    <div class="thanks" id="thx"><p id="thxt"></p><div class="cal"><button class="btn solid" type="button" data-ics>+ Dodaj u kalendar</button></div></div>
+  </section>
+
+  <div class="tape alt" style="margin-top:0"><span>{{TAPE}}</span></div>
+  <section class="band end">
+    <p class="mono rv">{{ENDLBL}}</p>
+    <p class="disp neon-a rv">Vidimo se</p>
+    <p class="disp neon-b rv">na žurci</p>
+    <p class="mono brand">{{BRAND}}</p>
+  </section>
+</main>
+
+<a class="fab" id="mapb" href="{{MAPLINK}}" aria-label="Lokacija">⌖</a>
+<button class="fab" id="mus" aria-label="Muzika">♪</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const CFG={{CFG}};
+const $=id=>document.getElementById(id),G=window.gsap,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const intro=$('intro'),iv=$('iv'),hv=$('hv'),mus=$('mus');
+if(G&&window.ScrollTrigger)G.registerPlugin(ScrollTrigger);
+if(G&&!RM)G.set('.hi',{opacity:0,y:24});
+
+/* konfete */
+const cv=$('petals'),cx=cv.getContext('2d');let P=[],run=false;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}size();addEventListener('resize',size);
+const cols=CFG.colors&&CFG.colors.length?CFG.colors:[CFG.wine,'#ffffff'];
+function bit(b){const W=innerWidth,H=innerHeight;return{x:b?W/2+(Math.random()-.5)*80:Math.random()*W,y:b?H/2:-20,vx:b?(Math.random()-.5)*12:(Math.random()-.5)*.6,vy:b?-Math.random()*9-2:Math.random()*.8+.8,r:Math.random()*5+4,a:Math.random()*6.28,va:(Math.random()-.5)*.2,c:cols[Math.random()*cols.length|0],b}}
+function draw(){if(!run)return;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);cx.clearRect(0,0,innerWidth,innerHeight);
+for(const p of P){if(p.b){p.vx*=.97;p.vy+=.2;if(p.vy>1.6)p.b=false}p.x+=p.vx;p.y+=p.vy;p.a+=p.va;
+cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.shadowColor=p.c;cx.shadowBlur=10;cx.fillRect(-p.r*.4,-p.r,p.r*.8,p.r*2);cx.restore();
+if(p.y>innerHeight+30)Object.assign(p,bit(false))}requestAnimationFrame(draw)}
+function burst(n){if(RM||!CFG.petals)return;for(let i=0;i<n;i++)P.push(bit(true));if(!run){run=true;draw()}}
+
+/* muzika */
+let ctx=null,timer=null,on=false,au=null;const bass=[110,110,130.8,98,110,110,146.8,130.8];
+function tone(f,t,typ,vol,len){const o=ctx.createOscillator(),g=ctx.createGain();o.type=typ;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+len+.05)}
+function play(){if(au){au.play().catch(()=>{})}else{let i=0;const st=()=>{const t=ctx.currentTime;tone(55,t,'sine',.5,.25);tone(bass[(i>>1)%8],t,'sawtooth',.05,.2);if(i%2)tone(bass[(i>>1)%8]*4,t,'square',.025,.12);i++};st();timer=setInterval(st,250)}on=true;mus.textContent='♪'}
+function stop(){if(au)au.pause();else clearInterval(timer);on=false;mus.textContent='✕'}
+mus.addEventListener('click',()=>{on?stop():play()});
+
+/* uvod */
+let opened=false,done=false;
+function heroIn(){document.body.classList.remove('locked');mus.classList.add('on');$('mapb').classList.add('on');
+  if(hv)hv.play().catch(()=>{});burst(70);
+  if(G&&!RM)G.to('.hi',{opacity:1,y:0,duration:.7,stagger:.12,ease:'power3.out',delay:.1})}
+function finish(){if(done)return;done=true;
+  if(!G||RM){intro.remove();heroIn();return}
+  G.timeline().to('#flash',{opacity:.9,duration:.12}).add(()=>{intro.remove();heroIn()}).to('#flash',{opacity:0,duration:.6})}
+intro.addEventListener('click',()=>{if(opened)return;opened=true;
+  try{if(CFG.music){au=new Audio(CFG.music);au.loop=true}else ctx=new (window.AudioContext||window.webkitAudioContext)();play()}catch(e){}
+  if(iv){iv.style.opacity=1;iv.play().then(()=>{iv.addEventListener('timeupdate',()=>{if(iv.duration&&iv.currentTime>iv.duration-.4)finish()});iv.addEventListener('ended',finish);setTimeout(finish,(CFG.introMax||9)*1000)}).catch(()=>finish());return}
+  if(G&&!RM){G.timeline()
+    .to('.sign',{skewX:20,x:-12,duration:.06,repeat:5,yoyo:true})
+    .to('#intro .t1',{y:-260,rotation:-18,opacity:0,duration:.5,ease:'power3.in'},.1)
+    .to('#intro .t2',{y:260,rotation:16,opacity:0,duration:.5,ease:'power3.in'},.1)
+    .to('.sign',{scale:1.6,opacity:0,duration:.45,ease:'power3.in'},.25).add(finish)}
+  else finish()});
+
+/* skrol */
+if(G&&window.ScrollTrigger&&!RM){
+  G.utils.toArray('.rv').forEach(el=>G.from(el,{opacity:0,y:34,skewY:3,filter:'blur(6px)',duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
+  G.utils.toArray('.prog li').forEach(el=>G.from(el,{opacity:0,x:-24,duration:.6,scrollTrigger:{trigger:el,start:'top 92%'}}));
+}
+
+/* kalendar */
+{
+const st=new Date(CFG.target),en=new Date(CFG.target+6*3600e3);
+const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+const ics=x=>String(x||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1');
+const url=location.href.split('#')[0];
+function file(){return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pozivnica//SR','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
+  'UID:'+(CFG.slug||'pozivnica')+'-'+CFG.target+'@pozivnica','DTSTAMP:'+z(new Date()),'DTSTART:'+z(st),'DTEND:'+z(en),
+  'SUMMARY:'+ics(CFG.title),'LOCATION:'+ics(CFG.loc),'DESCRIPTION:'+ics('Pozivnica: '+url),'URL:'+url,
+  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ics(CFG.title+' za 7 dana'),'TRIGGER:-P7D','END:VALARM',
+  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ics(CFG.title+' je sutra'),'TRIGGER:-P1D','END:VALARM',
+  'END:VEVENT','END:VCALENDAR'].join('\r\n')}
+document.querySelectorAll('[data-ics]').forEach(b=>b.addEventListener('click',()=>{
+  const bl=new Blob([file()],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(bl),a=document.createElement('a');
+  a.href=u;a.download=(CFG.slug||'pozivnica')+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}));
+const g=$('gcal');if(g)g.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(CFG.title)+'&dates='+z(st)+'/'+z(en)+'&details='+encodeURIComponent('Pozivnica: '+url)+'&location='+encodeURIComponent(CFG.loc||'');
+}
+
+/* odbrojavanje */
+function tick(){const r=Math.max(0,CFG.target-Date.now())/1000;$('d').textContent=Math.floor(r/86400);$('h').textContent=Math.floor(r%86400/3600);$('m').textContent=Math.floor(r%3600/60);$('s').textContent=Math.floor(r%60)}tick();setInterval(tick,1000);
+
+/* potvrda */
+const f=$('rsvp');let dol='da';
+f.querySelectorAll('.choice button').forEach(b=>b.addEventListener('click',()=>{dol=b.dataset.v;f.querySelectorAll('.choice button').forEach(x=>x.classList.toggle('on',x===b));$('brw').style.display=dol==='da'?'grid':'none'}));
+f.addEventListener('submit',e=>{e.preventDefault();const ime=$('ime').value.trim();if(!ime){$('ime').focus();$('ime').style.borderColor='var(--a)';return}
+  if($('hp').value)return;const em=$('email')?$('email').value.trim():'',n=$('br').value;
+  if(CFG.rsvp){try{fetch(CFG.rsvp,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({slug:CFG.slug,dogadjaj:CFG.title,datum:new Date(CFG.target).toISOString(),link:location.href.split('#')[0],podsetnik:CFG.remind?'DA':'NE',ime,telefon:$('tel').value,email:em,dolazi:dol==='da'?'DA':'NE',broj:dol==='da'?n:0,ishrana:$('ish').value,poruka:$('por').value,vreme:new Date().toISOString()})})}catch(err){}}
+  $('thxt').textContent=dol==='da'?`${ime}, upisan/a si. Vidimo se na žurci! 🔥`:`${ime}, hvala što si javio/la. Biće nam falilo!`;
+  f.style.display='none';$('thx').style.display='block';burst(50)});
+}
+</script>
+</body>
+</html>
