@@ -64,18 +64,18 @@ details summary{cursor:pointer;color:var(--wine);font-weight:500;font-size:14px;
 
 <main>
 <section>
-  <h2>1. Gemini ključ i modeli</h2>
+  <h2>1. API ključ i modeli</h2>
   <div class="stack">
-    <label>API ključ<input id="key" type="password" autocomplete="off" placeholder="AIza..."></label>
+    <label>Servis<select id="prov">
+      <option value="or">OpenRouter (ključ sk-or-...)</option>
+      <option value="g">Google Gemini direktno (ključ AIza...)</option>
+    </select></label>
+    <label>API ključ<input id="key" type="password" autocomplete="off" placeholder="sk-or-..."></label>
     <div class="g2">
-      <label>Model za slike<select id="model">
-        <option value="gemini-3.1-flash-image">Nano Banana 2</option>
-        <option value="gemini-3-pro-image">Nano Banana Pro (najbolji)</option>
-        <option value="gemini-3.1-flash-lite-image">Nano Banana 2 Lite (najjeftiniji)</option>
-      </select></label>
-      <label>Model za video<input id="vmodel" value="gemini-omni-1.1-flash"></label>
+      <label>Model za slike<select id="model"></select></label>
+      <label>Model za video<select id="vmodel"></select></label>
     </div>
-    <p class="hint">Ključ ostaje samo u ovom pregledaču. Video zahteva plaćeni Gemini nalog.</p>
+    <p class="hint" id="provHint"></p>
   </div>
 </section>
 
@@ -201,7 +201,7 @@ Svečani ručak | Restoran Ruža | 16:00 | Beograd | Restoran Beograd</textarea>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const st=(m,err)=>{$('st').textContent=m;$('st').className='status'+(err?' err':'')};
-const FIELDS=['etype','tier','sig','model','vmodel','n1','n2','mono','dt','rok','gt','greet','locs','prog','venue','brand','style','cWine','cGold','cPaper','rsvpUrl'];
+const FIELDS=['prov','etype','tier','sig','n1','n2','mono','dt','rok','gt','greet','locs','prog','venue','brand','style','cWine','cGold','cPaper','rsvpUrl'];
 
 /* ---------- stanje i čuvanje (IndexedDB) ---------- */
 const S={img:{},ref:{},vid:{},prompt:{},seal:{x:50,y:50},music:null,musicName:''};
@@ -210,8 +210,7 @@ function idb(){return new Promise(ok=>{try{const r=indexedDB.open('pozivnica-stu
 function put(k,v){try{if(db)db.transaction('kv','readwrite').objectStore('kv').put(v,k)}catch(e){}}
 function get(k){return new Promise(ok=>{try{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch(e){ok(null)}})}
 const persist=()=>put('state',{img:S.img,ref:S.ref,vid:S.vid,prompt:S.prompt,seal:S.seal});
-try{const k=localStorage.getItem('ps_key');if(k)$('key').value=k;const d=JSON.parse(localStorage.getItem('ps2_form')||'{}');FIELDS.forEach(f=>{if(d[f]!=null)$(f).value=d[f]})}catch(e){}
-$('key').addEventListener('change',()=>{try{localStorage.setItem('ps_key',$('key').value.trim())}catch(e){}});
+try{const d=JSON.parse(localStorage.getItem('ps2_form')||'{}');FIELDS.forEach(f=>{if(d[f]!=null)$(f).value=d[f]})}catch(e){}
 function saveForm(){try{const d={};FIELDS.forEach(f=>d[f]=$(f).value);localStorage.setItem('ps2_form',JSON.stringify(d))}catch(e){}}
 FIELDS.forEach(f=>$(f).addEventListener('change',saveForm));
 
@@ -431,7 +430,7 @@ function showVid(id){const k='v_'+id,pv=$('pv_'+k);if(!pv)return;const b=S.vid[i
   pv.innerHTML=b?`<video src="${URL.createObjectURL(b)}" muted loop playsinline autoplay controls></video>`:'<span class="hint">Nema videa</span>'}
 function placeMark(){const m=$('mark');if(m){m.style.left=S.seal.x+'%';m.style.top=S.seal.y+'%'}}
 function updCost(){const miss=allAssets().filter(a=>!S.img[a.id]).length,vm=premium()?VIDS.filter(v=>!S.vid[v.id]).length:0;
-  $('cost').textContent=`Nedostaje: ${miss} slika${premium()?`, ${vm} video`:''}. Okvirno: slike 3–7 centi, video oko 0,6–0,8 $ po klipu.`}
+  $('cost').textContent=`Nedostaje: ${miss} slika${premium()?`, ${vm} video`:''}. Okvirno: slika 3–7 centi, video 0,20–0,45 $ po klipu od 6 s (zavisi od modela).`}
 
 document.addEventListener('click',e=>{const t=e.target;
   if(t.dataset.gen){const k=t.dataset.gen;job(t,()=>k.startsWith('v_')?genVid(k.slice(2)):genImg(k))}
@@ -468,7 +467,47 @@ async function imgInfo(u){const im=await loadImg(u);const c=document.createEleme
   const p=x.getImageData(0,0,1,1).data;return{w:im.naturalWidth,h:im.naturalHeight,bg:'#'+[p[0],p[1],p[2]].map(v=>v.toString(16).padStart(2,'0')).join('')}}
 
 /* ---------- Gemini ---------- */
-function key(){const k=$('key').value.trim();if(!k)throw new Error('Upiši Gemini API ključ u koraku 1.');return k}
+const OR=()=>$('prov').value==='or';
+const MODELS={or:{img:[['google/gemini-nano-banana-2.1','Nano Banana 2.1 (preporuka)'],['google/gemini-3-pro-image','Nano Banana Pro (najbolji, skuplji)'],['google/gemini-3.1-flash-lite-image','Nano Banana 2 Lite (najjeftiniji)']],
+  vid:[['google/veo-3.1-lite','Veo 3.1 Lite, ~0,03 $/s (najjeftiniji)'],['google/gemini-omni-1.2-flash','Gemini Omni 1.2 Flash, ~0,07 $/s'],['google/veo-3.1-fast','Veo 3.1 Fast (kvalitetniji)']]},
+ g:{img:[['gemini-3.1-flash-image','Nano Banana 2'],['gemini-3-pro-image','Nano Banana Pro'],['gemini-3.1-flash-lite-image','Nano Banana 2 Lite']],vid:[['gemini-omni-1.1-flash','Gemini Omni 1.1 Flash']]}};
+function fillModels(){const m=MODELS[$('prov').value];let sv={};try{sv=JSON.parse(localStorage.getItem('ps_models')||'{}')}catch(e){}
+  $('model').innerHTML=m.img.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');$('vmodel').innerHTML=m.vid.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
+  const p=$('prov').value;if(sv[p+'i'])$('model').value=sv[p+'i'];if(sv[p+'v'])$('vmodel').value=sv[p+'v'];
+  try{$('key').value=localStorage.getItem('ps_key_'+p)||(p==='g'?localStorage.getItem('ps_key')||'':'')}catch(e){}
+  $('key').placeholder=OR()?'sk-or-...':'AIza...';
+  $('provHint').textContent=OR()?'Ključ ostaje samo u ovom pregledaču. Troškovi se skidaju sa OpenRouter kredita.':'Ključ ostaje samo u ovom pregledaču. Video zahteva plaćeni Google nalog.'}
+function saveModels(){try{const sv=JSON.parse(localStorage.getItem('ps_models')||'{}'),p=$('prov').value;sv[p+'i']=$('model').value;sv[p+'v']=$('vmodel').value;localStorage.setItem('ps_models',JSON.stringify(sv))}catch(e){}}
+$('prov').addEventListener('change',()=>{fillModels();saveForm()});$('model').addEventListener('change',saveModels);$('vmodel').addEventListener('change',saveModels);
+$('key').addEventListener('change',()=>{try{localStorage.setItem('ps_key_'+$('prov').value,$('key').value.trim())}catch(e){}});
+fillModels();
+function key(){const k=$('key').value.trim();if(!k)throw new Error('Upiši API ključ u koraku 1.');
+  if(OR()&&!k.startsWith('sk-or'))throw new Error('Izabran je OpenRouter, a ključ ne počinje sa sk-or-. Proveri servis i ključ.');
+  if(!OR()&&k.startsWith('sk-or'))throw new Error('Ovo je OpenRouter ključ. U koraku 1 izaberi servis „OpenRouter“.');return k}
+const ORH=()=>({'Authorization':'Bearer '+key(),'Content-Type':'application/json','X-Title':'Pozivnica Studio'});
+async function orErr(r){const t=await r.text();let m=t;try{const j=JSON.parse(t);m=(j.error&&(j.error.message||j.error))||t}catch(e){}return new Error(`OpenRouter (${r.status}): ${String(m).slice(0,300)}`)}
+async function orImg(prompt,aspect,ref){
+  const body={model:$('model').value,prompt,aspect_ratio:aspect,resolution:'1K',response_format:'b64_json',n:1};
+  if(ref)body.input_references=[{type:'image_url',image_url:{url:ref}}];
+  const r=await fetch('https://openrouter.ai/api/v1/images',{method:'POST',headers:ORH(),body:JSON.stringify(body)});
+  if(!r.ok)throw await orErr(r);
+  const j=await r.json(),d=(j.data||[])[0];
+  if(d&&d.b64_json)return `data:${d.media_type||'image/png'};base64,${d.b64_json}`;
+  if(d&&d.url){const b=await (await fetch(d.url)).blob();return await blobURL(b)}
+  throw new Error('OpenRouter nije vratio sliku. Pokušaj ponovo ili izmeni prompt.')}
+async function orVideo(prompt,img,onTick){
+  const body={model:$('vmodel').value,prompt,duration:6,resolution:'720p',aspect_ratio:'9:16',generate_audio:false,
+    frame_images:[{type:'image_url',image_url:{url:img},frame_type:'first_frame'}]};
+  const r=await fetch('https://openrouter.ai/api/v1/videos',{method:'POST',headers:ORH(),body:JSON.stringify(body)});
+  if(!r.ok)throw await orErr(r);
+  const job=await r.json(),id=job.id||(job.polling_url||'').split('/').pop();if(!id)throw new Error('OpenRouter nije vratio broj posla za video.');
+  for(let i=0;i<72;i++){await new Promise(z=>setTimeout(z,10000));
+    const p=await fetch('https://openrouter.ai/api/v1/videos/'+id,{headers:ORH()});if(!p.ok)continue;
+    const s=await p.json();if(onTick)onTick(s.status);
+    if(s.status==='completed'){const c=await fetch('https://openrouter.ai/api/v1/videos/'+id+'/content',{headers:{'Authorization':'Bearer '+key()}});
+      if(c.ok)return await c.blob();if(s.urls&&s.urls[0])return await (await fetch(s.urls[0])).blob();throw await orErr(c)}
+    if(['failed','cancelled','expired'].includes(s.status))throw new Error('Video nije uspeo ('+s.status+'). '+(s.error&&(s.error.message||s.error)||''))}
+  throw new Error('Video se pravi predugo (12 min). Pokušaj ponovo kasnije.')}
 const b64=u=>u.split(',')[1],mime=u=>u.slice(5,u.indexOf(';'));
 async function apiErr(r){const t=await r.text();let m=t;try{m=JSON.parse(t).error.message}catch(e){}return new Error(`Gemini (${r.status}): ${String(m).slice(0,300)}`)}
 async function geminiImg(prompt,aspect,ref){
@@ -499,13 +538,13 @@ async function omniVideo(prompt,img){
   const d=await fetch(uri,{headers:{'x-goog-api-key':key()}});if(!d.ok)throw await apiErr(d);return await d.blob()}
 
 async function genImg(id){const a=allAssets().find(x=>x.id===id);st(`Gemini crta: ${a.name}...`);
-  const raw=await geminiImg(promptFor(id),a.aspect,S.ref[id]);S.img[id]=await processImg(raw,a.mode);
+  const raw=await (OR()?orImg:geminiImg)(promptFor(id),a.aspect,S.ref[id]);S.img[id]=await processImg(raw,a.mode);
   if(id==='koverta')S.seal={x:50,y:50};showImg(id);persist();updCost();st(`Gotovo: ${a.name}.`)}
 async function genVid(id){const v=VIDS.find(x=>x.id===id);const src=S.img[v.from];
   if(!src)throw new Error(`Prvo napravi sliku „${ASSETS.find(a=>a.id===v.from).name}“.`);
   st(`Pravim „${v.name}“. Ovo traje 1–3 minuta, ne zatvaraj stranicu...`);
   const t0=Date.now(),iv=setInterval(()=>st(`Pravim „${v.name}“... ${Math.round((Date.now()-t0)/1000)} s`),1000);
-  try{S.vid[id]=await omniVideo(promptFor('v_'+id),src)}finally{clearInterval(iv)}
+  try{S.vid[id]=OR()?await orVideo(promptFor('v_'+id),src):await omniVideo(promptFor('v_'+id),src)}finally{clearInterval(iv)}
   showVid(id);persist();updCost();st(`Gotovo: ${v.name}.`)}
 let busy=false;
 async function job(btn,fn){if(busy){st('Sačekaj da se završi prethodno generisanje.');return}busy=true;btn.disabled=true;
