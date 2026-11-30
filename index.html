@@ -116,6 +116,7 @@ details summary{cursor:pointer;color:var(--wine);font-weight:500;font-size:14px;
     <label>Naslov pozdrava<input id="gt" value="Dragi naši"></label>
     <label>Pozdravni tekst<textarea id="greet">Postoje trenuci koji postaju još lepši kada ih podelimo sa ljudima koje volimo. Sa zadovoljstvom Vas pozivamo da zajedno sa nama proslavite ljubav, zajedništvo i početak jednog novog poglavlja.</textarea></label>
     <label>Potpis ispod pozdrava<input id="sig" value="Ivana i Marko"></label>
+    <label id="tapeW" style="display:none">Tekst trake (neon šablon; odvajaj sa ·)<input id="tape" value=""></label>
     <label>Lokacije (red: vrsta | naziv | vreme | mesto | pretraga za mapu)
       <textarea id="locs">Crkveno venčanje | Hram Svetog Save | 13:00 | Beograd | Hram Svetog Save Beograd
 Svečani ručak | Restoran Ruža | 16:00 | Beograd | Restoran Beograd</textarea></label>
@@ -202,7 +203,7 @@ Svečani ručak | Restoran Ruža | 16:00 | Beograd | Restoran Beograd</textarea>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const st=(m,err)=>{$('st').textContent=m;$('st').className='status'+(err?' err':'')};
-const FIELDS=['prov','etype','tier','sig','n1','n2','mono','dt','rok','gt','greet','locs','prog','venue','brand','style','cWine','cGold','cPaper','rsvpUrl'];
+const FIELDS=['prov','etype','tier','sig','tape','n1','n2','mono','dt','rok','gt','greet','locs','prog','venue','brand','style','cWine','cGold','cPaper','rsvpUrl'];
 
 /* ---------- stanje i čuvanje (IndexedDB) ---------- */
 const S={img:{},ref:{},vid:{},prompt:{},seal:{x:50,y:50},music:null,musicName:''};
@@ -412,9 +413,9 @@ const allAssets=()=>typeAssets().concat(locAssets());
 
 /* ---------- tip događaja i paket ---------- */
 const premium=()=>$('tier').value==='premium';
-function applyLabels(){const e=EV();$('l_n1').textContent=e.l1;$('l_n2').textContent=e.l2;$('l_venue').textContent=e.lv;
+function applyLabels(){const e=EV();$('tapeW').style.display=e.tpl?'grid':'none';if(e.tape&&!$('tape').value.trim())$('tape').value=e.tape;$('l_n1').textContent=e.l1;$('l_n2').textContent=e.l2;$('l_venue').textContent=e.lv;
   $('tierHint').textContent=premium()?'Premium: video otvaranja i živa slika. Trošak API-ja oko 1,5–2 € po pozivnici.':'Osnovni: animirano otvaranje i mirna ilustracija, bez videa. Trošak API-ja ispod 0,50 €.'}
-function fillDefaults(){const e=EV(),d=e.d;['n1','n2','mono','gt','greet','sig','locs','prog','venue'].forEach(k=>$(k).value=d[k]);
+function fillDefaults(){const e=EV(),d=e.d;$('tape').value=e.tape||'';['n1','n2','mono','gt','greet','sig','locs','prog','venue'].forEach(k=>$(k).value=d[k]);
   $('preset').value=String(e.preset);$('preset').dispatchEvent(new Event('change'));saveForm();renderGrids()}
 $('etype').addEventListener('change',()=>{
   const untouched=Object.values(EVENTS).some(x=>x.d.n1===$('n1').value.trim());
@@ -639,7 +640,7 @@ async function build(preview){
     NAME1:esc(E.name1(n1,$('n2').value.trim())),NAME2:esc(E.name2(n1,$('n2').value.trim())),SIG:esc($('sig').value),NAMESCLS:$('etype').value==='vencanje'?'':' sub',HEROLBL:esc(E.heroLbl),CDLBL:esc(E.cd),TAPTXT:esc(E.tap),DOTDATE:`${pad(dt.getDate())} · ${pad(dt.getMonth()+1)} · ${dt.getFullYear()}`,
     FULLDATE:`${DAYS[dt.getDay()]}, ${dt.getDate()}. ${MON[dt.getMonth()]} ${dt.getFullYear()}.`,
     CORNERS:I.venac?`<img class="corner tl" src="${I.venac}" alt=""><img class="corner br" src="${I.venac}" alt="">`:'',
-    GREETTITLE:esc(EV().tpl?'Poziv':$('gt').value),STATEMENT:esc($('gt').value),TAPE:esc((EV().tape||'').repeat(3)),ENDLBL:esc(EV().endLbl||''),GREET:esc($('greet').value),SRCE:I.srce?`<img class="icon rv" src="${I.srce}" alt="">`:'',
+    GREETTITLE:esc(EV().tpl?'Poziv':$('gt').value),STATEMENT:esc($('gt').value),TAPE:esc((()=>{let t=($('tape').value.trim()||EV().tape||'').trim();if(t&&!/[·•|]\s*$/.test(t))t+=' ·';return (t+' ').repeat(4)})()),ENDLBL:esc(EV().endLbl||''),GREET:esc($('greet').value),SRCE:I.srce?`<img class="icon rv" src="${I.srce}" alt="">`:'',
     LOCS:locHTML,PROG:progHTML,ROK:esc($('rok').value),ENDDECO:(I.ornament?`<img class="endorn rv" src="${I.ornament}" alt="">`:'')+(I.venac?`<img class="corner bl" src="${I.venac}" alt=""><img class="corner br" src="${I.venac}" alt="">`:''),
     BRAND:esc($('brand').value),EMAILFIELD:($('remind').checked&&$('rsvpUrl').value.trim())?'<label><span class="lbl">E-mail (za podsetnik 7 dana pre)</span><input id="email" type="email" autocomplete="email"></label>':'',MAPLINK:L[0]?mapURL(L[0][4]||L[0][1]||''):'#',
     CFG:JSON.stringify(cfg).replace(/</g,'\\u003c')};
