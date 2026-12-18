@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta property="og:title" content="{{NAME1}}! ✨">
+<meta property="og:description" content="{{OGDESC}}">
+<meta name="theme-color" content="#1a0f0a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#120a07;overflow:hidden;color:#fff4e0;font-family:"Cormorant Garamond",Georgia,serif}
+/* scena: ista proporcija kao slika, prekriva ekran */
+#scene{position:fixed;left:50%;top:50%;width:max(100vw,calc(100vh*9/16));aspect-ratio:9/16;translate:-50% -50%;transform-origin:50% 58%;animation:kb 40s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+#scene .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+.lt{position:absolute;width:3.2%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;mix-blend-mode:screen;filter:blur(2px);animation:tw var(--d) ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
+.flame{position:absolute;left:29.4%;top:71.4%;width:13%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,200,110,.75),rgba(255,140,40,.25) 40%,transparent 70%);mix-blend-mode:screen;animation:fl .18s infinite alternate}
+@keyframes fl{from{opacity:.75;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+.street{position:absolute;left:29.7%;top:43%;width:9%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,210,130,.6),transparent 65%);mix-blend-mode:screen;animation:tw 5s ease-in-out infinite}
+.steam{position:absolute;left:47%;top:77.5%;width:7%;height:7%;translate:-50% -100%;pointer-events:none}
+.steam i{position:absolute;bottom:0;left:40%;width:30%;height:60%;border-radius:50%;background:rgba(255,255,255,.18);filter:blur(6px);animation:st 4s ease-out infinite}
+.steam i:nth-child(2){animation-delay:1.3s;left:20%}.steam i:nth-child(3){animation-delay:2.6s;left:55%}
+@keyframes st{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:.8}100%{transform:translateY(-140%) scale(1.6);opacity:0}}
+.vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,transparent 45%,rgba(10,5,2,.55)),linear-gradient(180deg,rgba(14,8,4,.82),rgba(14,8,4,.25) 34%,transparent 50%)}
+.grain{position:fixed;inset:-50%;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(6) infinite}
+@keyframes gr{to{transform:translate(8%,-6%)}}
+#c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+/* tekst */
+#msg{position:fixed;left:0;right:0;top:calc(5vh + env(safe-area-inset-top));text-align:center;padding:0 7vw;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+#msg h1{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(46px,13vw,84px);line-height:1.05;color:#ffe3a8;opacity:0;transform:translateY(14px);transition:1.6s}
+#msg .yr{display:block;font-family:"Cormorant Garamond",serif;font-size:.42em;letter-spacing:.35em;color:#f3c87a;margin-top:6px}
+#msg p{font-size:clamp(18px,4.8vw,24px);font-style:italic;line-height:1.45;margin-top:14px;min-height:5.6em;color:#fff4e0}
+#msg .sig{font-family:"Great Vibes",cursive;font-size:clamp(30px,8vw,44px);color:#ffe3a8;opacity:0;transition:1.4s;margin-top:4px}
+.on{opacity:1!important;transform:none!important}
+#cd{font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:#f3c87a;opacity:0;transition:1.4s;margin-top:10px}
+#share{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));translate:-50% 0;border:1px solid rgba(255,227,168,.6);background:rgba(20,10,5,.55);backdrop-filter:blur(6px);color:#ffe3a8;font:500 17px "Cormorant Garamond",serif;letter-spacing:.12em;padding:12px 26px;border-radius:999px;opacity:0;transition:1.4s;cursor:pointer}
+#brand{position:fixed;left:0;right:0;bottom:calc(4px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:rgba(255,233,194,.55);opacity:0;transition:1.4s}#brand a{color:inherit}
+#snd{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,227,168,.5);background:rgba(20,10,5,.5);color:#ffe3a8;font-size:16px;opacity:0;transition:1s;cursor:pointer}
+/* uvod: koverta (slika + video otvaranja) */
+#intro{position:fixed;inset:0;z-index:20;background:#2a1a10;cursor:pointer;transition:opacity 1.2s}
+#intro.out{opacity:0;pointer-events:none}
+.ibox{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh*({{EAR}})));aspect-ratio:{{EAR}};translate:-50% -50%}
+.ibox img,.ibox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#intro video{opacity:0}
+.ring{position:absolute;width:15%;display:grid;place-items:center;aspect-ratio:1;translate:-50% -50%;border-radius:50%;box-shadow:0 0 0 2px rgba(255,220,150,.7),0 0 30px 8px rgba(255,200,120,.45);animation:ring 2s ease-in-out infinite;pointer-events:none;transition:opacity .4s}
+.ring b{font:600 clamp(22px,6vw,34px) "Cormorant Garamond",serif;color:#f6d38c;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+@keyframes ring{0%,100%{transform:scale(.92);opacity:.35}50%{transform:scale(1.08);opacity:1}}
+.hint{position:absolute;left:0;right:0;bottom:calc(9vh + env(safe-area-inset-bottom));text-align:center;color:#ffe9c2;font-size:16px;letter-spacing:.32em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.8);animation:pulse 2s infinite;transition:opacity .4s}
+@keyframes pulse{50%{opacity:.4}}
+#intro.open .ring,#intro.open .hint{opacity:0;animation:none}
+@media (prefers-reduced-motion:reduce){#scene,.grain,.lt,.flame{animation:none}}
+</style>
+</head>
+<body>
+
+<div id="scene">
+  {{HEROMEDIA}}
+</div>
+<canvas id="c"></canvas>
+<div class="vig"></div>
+<div class="grain"></div>
+
+<div id="msg">
+  <h1 id="h">{{NAME1}}<span class="yr" id="yr"></span></h1>
+  <p id="t"></p><template id="tx">{{GREET}}</template>
+  <div class="sig" id="sig">{{SIG}}</div>
+  <div id="cd"></div>
+</div>
+<button id="snd" type="button" aria-label="Zvuk">♪</button>
+<button id="share" type="button">Pošalji dalje ✨</button>
+<div id="brand">{{BRAND}}</div>
+
+<div id="intro">
+  <div class="ibox">{{INTROIMG}}{{INTROVID}}<div class="ring" style="left:{{SX}}%;top:{{SY}}%"><b>{{MONO}}</b></div></div>
+  <div class="hint">{{TAPTXT}}</div>
+</div>
+
+<script>
+const CFG={{CFG}};
+const TEKST=document.getElementById('tx').content.textContent.trim();
+const $=id=>document.getElementById(id);
+
+$('yr').textContent=(CFG.year||'').split('').join(' ');
+/* lagani sneg preko cele scene (opcija u Studiju) */
+const cv=$('c'),cx=cv.getContext('2d');let W,H,F=[];
+function rs(){const dp=Math.min(devicePixelRatio,2);W=cv.width=innerWidth*dp;H=cv.height=innerHeight*dp}rs();addEventListener('resize',rs);
+if(CFG.petals){for(let i=0;i<70;i++)F.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,v:.02+Math.random()*.03,ph:Math.random()*6.3});
+  let last=0;(function sn(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;cx.clearRect(0,0,W,H);
+    for(const f of F){f.y+=f.v*dt;f.x+=Math.sin(t/1600+f.ph)*.0004;if(f.y>1.02){f.y=-.02;f.x=Math.random()}
+      const x=f.x*W,y=f.y*H,r=f.r*W/400,g=cx.createRadialGradient(x,y,0,x,y,r*1.6);g.addColorStop(0,'rgba(255,253,248,.85)');g.addColorStop(1,'rgba(255,253,248,0)');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r*1.6,0,6.3);cx.fill()}
+    requestAnimationFrame(sn)})(0)}
+
+/* muzika: ako u folderu postoji muzika.mp3, pušta se posle otvaranja */
+let au=null;(()=>{if(!CFG.music)return;const a=new Audio(CFG.music);a.loop=true;a.volume=.7;a.addEventListener('canplaythrough',()=>{window.au=au=a},{once:true});a.load()})();
+$('snd').onclick=()=>{if(!au)return;if(au.paused){au.play();$('snd').textContent='♪'}else{au.pause();$('snd').textContent='✕'}};
+
+/* odbrojavanje do ponoći */
+function cd(){const ms=CFG.target-Date.now();
+  if(ms<=0){$('cd').textContent=(CFG.after||'')+' 🥂';return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+  $('cd').textContent=d>0?`još ${d} ${d%10===1&&d%100!==11?'dan':'dana'} ${CFG.cdLbl}`:`još ${h} h ${m} min ${CFG.cdLbl}`}
+cd();setInterval(cd,30000);
+
+/* otvaranje */
+function type(el,s,i=0){if(i<=s.length){el.textContent=s.slice(0,i);setTimeout(()=>type(el,s,i+1),s[i-1]===','||s[i-1]==='.'?260:42)}else{$('sig').classList.add('on');setTimeout(()=>{$('cd').classList.add('on');$('share').classList.add('on');$('brand').classList.add('on')},900)}}
+function reveal(){const it=$('intro');if(it.classList.contains('out'))return;it.classList.add('out');
+  const v=$('hv');if(v)v.play().catch(()=>{});
+  setTimeout(()=>{$('h').classList.add('on')},700);
+  setTimeout(()=>type($('t'),TEKST),2000)}
+$('intro').addEventListener('click',()=>{const it=$('intro');if(it.classList.contains('open'))return;it.classList.add('open');
+  if(window.au){au.play().catch(()=>{});$('snd').classList.add('on')}
+  const iv=$('iv');if(!iv){setTimeout(reveal,500);return}iv.style.opacity=1;
+  iv.play().then(()=>{iv.addEventListener('timeupdate',()=>{if(iv.duration&&iv.currentTime>iv.duration-.9)reveal()});iv.addEventListener('ended',reveal);setTimeout(reveal,8000)}).catch(reveal)});
+$('share').onclick=async()=>{const d={title:document.title,text:'Mala čestitka za tebe ✨',url:location.href};
+  try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);$('share').textContent='Link kopiran ✓'}}catch(e){}};
+</script>
+</body>
+</html>
