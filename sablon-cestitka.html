@@ -95,13 +95,14 @@ if(CFG.petals){for(let i=0;i<70;i++)F.push({x:Math.random(),y:Math.random(),r:.6
       const x=f.x*W,y=f.y*H,r=f.r*W/400,g=cx.createRadialGradient(x,y,0,x,y,r*1.6);g.addColorStop(0,'rgba(255,253,248,.85)');g.addColorStop(1,'rgba(255,253,248,0)');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r*1.6,0,6.3);cx.fill()}
     requestAnimationFrame(sn)})(0)}
 
-/* muzika: ako u folderu postoji muzika.mp3, pušta se posle otvaranja */
-let au=null;(()=>{if(!CFG.music)return;const a=new Audio(CFG.music);a.loop=true;a.volume=.7;a.addEventListener('canplaythrough',()=>{window.au=au=a},{once:true});a.load()})();
-$('snd').onclick=()=>{if(!au)return;if(au.paused){au.play();$('snd').textContent='♪'}else{au.pause();$('snd').textContent='✕'}};
+/* muzika: pravi se odmah, pušta se na dodir (i ako još nije učitana) */
+let au=null;try{const m=CFG.music;if(m){au=new Audio(m);au.loop=true;au.volume=.7;au.preload='auto';au.addEventListener('error',()=>{au=null;$('snd').classList.remove('on')})}}catch(e){}
+window.au=au;
+$('snd').onclick=()=>{if(!au)return;if(au.paused){au.play().catch(()=>{});$('snd').textContent='♪'}else{au.pause();$('snd').textContent='✕'}};
 
 /* odbrojavanje do ponoći */
-function cd(){const ms=CFG.target-Date.now();
-  if(ms<=0){$('cd').textContent=(CFG.after||'')+' 🥂';return}
+function cd(){const ms=(CFG.target||0)-Date.now();
+  if(!CFG.target||ms<=0){$('cd').style.display='none';return}
   const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
   $('cd').textContent=d>0?`još ${d} ${d%10===1&&d%100!==11?'dan':'dana'} ${CFG.cdLbl}`:`još ${h} h ${m} min ${CFG.cdLbl}`}
 cd();setInterval(cd,30000);
@@ -113,7 +114,7 @@ function reveal(){const it=$('intro');if(it.classList.contains('out'))return;it.
   setTimeout(()=>{$('h').classList.add('on')},700);
   setTimeout(()=>type($('t'),TEKST),2000)}
 $('intro').addEventListener('click',()=>{const it=$('intro');if(it.classList.contains('open'))return;it.classList.add('open');
-  if(window.au){au.play().catch(()=>{});$('snd').classList.add('on')}
+  if(au){au.play().catch(()=>{});$('snd').classList.add('on')}
   const iv=$('iv');if(!iv){setTimeout(reveal,500);return}iv.style.opacity=1;
   iv.play().then(()=>{iv.addEventListener('timeupdate',()=>{if(iv.duration&&iv.currentTime>iv.duration-.9)reveal()});iv.addEventListener('ended',reveal);setTimeout(reveal,8000)}).catch(reveal)});
 $('share').onclick=async()=>{const d={title:document.title,text:'Mala čestitka za tebe ✨',url:location.href};
