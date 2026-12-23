@@ -748,7 +748,7 @@ const MON=['januar','februar','mart','april','maj','jun','jul','avgust','septemb
 const mapURL=q=>'https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(q);
 const TPLS={};
 async function build(preview){
-  const tn=EV().tpl||'sablon.html';if(!TPLS[tn]){const r=await fetch(tn);if(!r.ok)throw new Error('Nedostaje '+tn+' pored ove stranice.');TPLS[tn]=await r.text()}const TPL=TPLS[tn];
+  const tn=EV().tpl||'sablon.html';if(!TPLS[tn]){const r=await fetch(tn,{cache:'no-store'});if(!r.ok)throw new Error('Nedostaje '+tn+' pored ove stranice.');TPLS[tn]=await r.text()}const TPL=TPLS[tn];
   const CE=!!EV().noLoc,n1=$('n1').value.trim()||(CE?'':'Mlada'),n2=$('n2').value.trim()||(CE?'':'Mladoženja'),dt=new Date($('dt').value);
   if(isNaN(dt)&&!EV().noLoc)throw new Error('Unesi datum i vreme venčanja.');
   const I=S.img,files={},src=(name,blob)=>{if(preview)return URL.createObjectURL(blob);files[name]=blob;return name};
